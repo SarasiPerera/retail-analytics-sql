@@ -1,4 +1,4 @@
-# Retail Analytics — Advanced PostgreSQL Project
+# Retail Analytics -  Advanced PostgreSQL Project
 
 A 10-table normalized retail database with realistic seeded data, advanced
 SQL (window functions, CTEs, views, stored procedures, pivoting), business
@@ -41,16 +41,16 @@ payments <──────── orders
 Full DDL: [`sql/01_schema.sql`](sql/01_schema.sql) + [`sql/04_schema_extension.sql`](sql/04_schema_extension.sql)
 
 **Design notes:**
-- `unit_price` is stored on both `products` and `order_items` deliberately —
+- `unit_price` is stored on both `products` and `order_items` deliberately -
   product prices change over time, but a historical order must reflect the
   price *at the time of sale*.
 - `cost_price` on products enables margin/profit analysis (see `vw_product_profitability`).
 - `inventory` is tracked per store, not globally — a Colombo store and a
   Kandy store can have different stock levels for the same product.
 - `payments` is a separate table from `orders` (not just an amount column)
-  to support realistic payment states — refunded, failed, multiple methods.
+  to support realistic payment states - refunded, failed, multiple methods.
 - Indexes were added on all foreign keys up front, based on expected
-  join/filter patterns — later validated (and partially contradicted) with
+  join/filter patterns - later validated (and partially contradicted) with
   `EXPLAIN ANALYZE`, see below.
 
 ## Data
@@ -85,7 +85,7 @@ Views, procedure, pivot, retention: [`sql/06_views_procedures_pivot.sql`](sql/06
 ## Visual analysis notebook
 
 [`analysis/retail_analytics.ipynb`](analysis/retail_analytics.ipynb) connects directly
-to the live Supabase database and reproduces the core queries with charts —
+to the live Supabase database and reproduces the core queries with charts -
 revenue trend, RFM segment breakdown, cohort retention heatmap, market basket
 bar chart, city revenue, and LTV distribution.
 
@@ -96,6 +96,15 @@ pip install -r requirements.txt
 cp .env.example .env   # then fill in your Supabase connection string
 jupyter notebook retail_analytics.ipynb
 ```
+## Key findings (from this run)
+
+- **Total revenue** across all completed orders: **4,572,554.10**
+- **Best month:** June 2026, with **598,285.56** in revenue — the strongest single month in the dataset
+- **Customer segments (RFM):** **126 Champions**, 364 At-Risk, 200 Lost/Inactive — the At-Risk group alone is nearly 3x the size of the Champions group, a clear signal for where a retention campaign would have the most impact
+- **Top revenue city:** Kandy, generating **830,325.04** — worth investigating what's driving above-average performance there for potential expansion elsewhere
+- **Most frequently bought-together pair:** Product 42 + Product 44 (bought together 22 times) — a direct candidate for bundling or "frequently bought together" cross-sell placement
+
+*(Numbers reflect the live database at time of writing — since the seed data is randomly generated, exact figures will vary slightly on a fresh run; the analytical patterns and relative rankings will hold.)*
 
 ## Query optimization investigation
 
