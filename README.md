@@ -99,12 +99,12 @@ jupyter notebook retail_analytics.ipynb
 ## Key findings (from this run)
 
 - **Total revenue** across all completed orders: **4,572,554.10**
-- **Best month:** June 2026, with **598,285.56** in revenue — the strongest single month in the dataset
-- **Customer segments (RFM):** **126 Champions**, 364 At-Risk, 200 Lost/Inactive — the At-Risk group alone is nearly 3x the size of the Champions group, a clear signal for where a retention campaign would have the most impact
-- **Top revenue city:** Kandy, generating **830,325.04** — worth investigating what's driving above-average performance there for potential expansion elsewhere
-- **Most frequently bought-together pair:** Product 42 + Product 44 (bought together 22 times) — a direct candidate for bundling or "frequently bought together" cross-sell placement
+- **Best month:** June 2026, with **598,285.56** in revenue - the strongest single month in the dataset
+- **Customer segments (RFM):** **126 Champions**, 364 At-Risk, 200 Lost/Inactive - the At-Risk group alone is nearly 3x the size of the Champions group, a clear signal for where a retention campaign would have the most impact
+- **Top revenue city:** Kandy, generating **830,325.04** - worth investigating what's driving above-average performance there for potential expansion elsewhere
+- **Most frequently bought-together pair:** Product 42 + Product 44 (bought together 22 times) - a direct candidate for bundling or "frequently bought together" cross-sell placement
 
-*(Numbers reflect the live database at time of writing — since the seed data is randomly generated, exact figures will vary slightly on a fresh run; the analytical patterns and relative rankings will hold.)*
+*(Numbers reflect the live database at time of writing - since the seed data is randomly generated, exact figures will vary slightly on a fresh run; the analytical patterns and relative rankings will hold.)*
 
 ## Query optimization investigation
 
